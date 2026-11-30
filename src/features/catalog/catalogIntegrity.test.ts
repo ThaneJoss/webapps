@@ -4,6 +4,7 @@ import { routes } from '../../router'
 import { catalogApps, getCatalogAppsNewestFirst, getCatalogGroups, getLatestCatalogApp, interactiveCatalogRoutes } from './apps'
 
 const expectedExternalUrls = [
+  'https://cast.thanejoss.com',
   'https://title2doi.thanejoss.com',
   'https://cf-speed-test.thanejoss.com',
   'https://card.thanejoss.com',
@@ -42,8 +43,8 @@ describe('catalog integrity', () => {
       destination.kind === 'external' ? [destination.href] : []
     ))
 
-    expect(catalogApps).toHaveLength(19)
-    expect(catalogApps.filter((app) => app.availability === 'live')).toHaveLength(17)
+    expect(catalogApps).toHaveLength(20)
+    expect(catalogApps.filter((app) => app.availability === 'live')).toHaveLength(18)
     expect(catalogApps.find((app) => app.id === 'cloudflare-speed-test')?.availability).toBe('beta')
     const ccfa = catalogApps.find((app) => app.id === 'ccfa')!
     expect(ccfa.availability).toBe('released')
@@ -60,6 +61,7 @@ describe('catalog integrity', () => {
     ))
 
     expect(new Set(repositoryUrls)).toEqual(new Set([
+      'https://github.com/ThaneJoss/cast',
       'https://github.com/ThaneJoss/ccfa',
       'https://github.com/ThaneJoss/title2doi',
       'https://github.com/ThaneJoss/cloudflare-speed-test',
@@ -72,7 +74,7 @@ describe('catalog integrity', () => {
       'https://github.com/ThaneJoss/flowmaster',
       'https://github.com/ThaneJoss/manifold'
     ]))
-    expect(repositoryUrls).toHaveLength(11)
+    expect(repositoryUrls).toHaveLength(12)
     expect(catalogApps.every((app) => app.category.trim().length > 0)).toBe(true)
   })
 
@@ -99,7 +101,7 @@ describe('catalog purpose groups', () => {
       { id: 'development', title: '开发与远程', apps: ['t3-code', 'codex-workbench', 'webssh', 'remote-desktop'] },
       { id: 'network', title: '网络工具', apps: ['cloudflare-speed-test', 'bgp', 'fast'] },
       { id: 'operations', title: '运维管理', apps: ['cloudflare-usage-guard', 'service-status', 'portainer'] },
-      { id: 'everyday', title: '日常与收藏', apps: ['leafread', 'card-gallery', 'file-transfer'] }
+      { id: 'everyday', title: '日常与收藏', apps: ['cast', 'leafread', 'card-gallery', 'file-transfer'] }
     ])
     const groupedIds = groups.flatMap((group) => group.apps.map((app) => app.id))
     expect(groupedIds).toHaveLength(catalogApps.length)
@@ -158,7 +160,7 @@ describe('catalog addition time ordering', () => {
   })
 
   it('keeps applications added in the same commit in their existing order', () => {
-    const originalApps = catalogApps.filter((app) => !['ccfa', 'title2doi', 'cloudflare-speed-test', 'card-gallery', 'fast', 'bgp', 'leafread', 'dify', 'flowmaster', 'manifold'].includes(app.id))
+    const originalApps = catalogApps.filter((app) => !['cast', 'ccfa', 'title2doi', 'cloudflare-speed-test', 'card-gallery', 'fast', 'bgp', 'leafread', 'dify', 'flowmaster', 'manifold'].includes(app.id))
 
     expect(new Set(originalApps.map((app) => Date.parse(app.addedAt))).size).toBe(1)
     expect(getCatalogAppsNewestFirst(originalApps)).toEqual(originalApps)

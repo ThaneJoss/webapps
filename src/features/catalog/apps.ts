@@ -4,6 +4,19 @@ import type { CatalogApp, CatalogCategory } from './types'
 // 首页按用途分区，分区内按 addedAt 倒序展示；同批加入的应用保留源目录顺序。
 export const catalogApps: readonly CatalogApp[] = [
   {
+    id: 'cast',
+    addedAt: '2026-11-30T08:43:22Z',
+    title: '映渡 · 网页投屏',
+    category: 'everyday',
+    repositoryUrl: 'https://github.com/ThaneJoss/cast',
+    availability: 'live',
+    destination: {
+      kind: 'external',
+      href: 'https://cast.thanejoss.com'
+    },
+    description: '用 Windows Chrome 分享屏幕、窗口或标签页，接收方输入 8 位口令即可全屏观看。'
+  },
+  {
     id: 'ccfa',
     addedAt: '2026-10-12T14:56:53Z',
     title: 'CCFA · Zotero 出版物简称',
