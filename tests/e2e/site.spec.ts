@@ -7,20 +7,20 @@ test('home statically renders six colored sections with complete project links',
   const source = await sourceResponse.text()
   expect(source).toContain('data-page-ready="home"')
   expect(source.match(/data-catalog-group=/g)).toHaveLength(6)
-  expect(source.match(/data-catalog-id=/g)).toHaveLength(19)
+  expect(source.match(/data-catalog-id=/g)).toHaveLength(20)
 
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await expect(page.locator('[data-page-ready="home"]')).toBeVisible()
   await expect(page).toHaveTitle('应用与开源项目 | Thane Joss')
-  await expect(page.locator('[data-catalog-availability="live"]')).toHaveCount(17)
+  await expect(page.locator('[data-catalog-availability="live"]')).toHaveCount(18)
   const expectedGroups = [
     { id: 'research', title: '研究与实验', count: 4 },
     { id: 'ai', title: 'AI 应用', count: 2 },
     { id: 'development', title: '开发与远程', count: 4 },
     { id: 'network', title: '网络工具', count: 3 },
     { id: 'operations', title: '运维管理', count: 3 },
-    { id: 'everyday', title: '日常与收藏', count: 3 }
+    { id: 'everyday', title: '日常与收藏', count: 4 }
   ]
   const groups = page.locator('[data-catalog-group]')
   await expect(groups).toHaveCount(6)
@@ -35,7 +35,7 @@ test('home statically renders six colored sections with complete project links',
   )))
   expect(new Set(sectionColors).size).toBe(6)
   expect(sectionColors).not.toContain('rgba(0, 0, 0, 0)')
-  await expect(page.locator('.home-catalog-summary dd')).toHaveText(['19', '6', 'CCFA · Zotero 出版物简称'])
+  await expect(page.locator('.home-catalog-summary dd')).toHaveText(['20', '6', '映渡 · 网页投屏'])
   await expect(page.locator('input, [role="search"], [role="tablist"]')).toHaveCount(0)
   await expect(page.locator('.home-app-entry, .home-app-card__badge, [data-display-tier]')).toHaveCount(0)
   await expect(page.locator('#home-apps')).not.toContainText('需 Access 登录')
@@ -50,7 +50,7 @@ test('home statically renders six colored sections with complete project links',
       target: anchor.getAttribute('target')
     }))
   ))
-  expect(externalTargets).toHaveLength(19)
+  expect(externalTargets).toHaveLength(20)
   expect(externalTargets.map(({ href }) => href)).toEqual([
     'https://github.com/ThaneJoss/ccfa',
     'https://title2doi.thanejoss.com',
@@ -68,14 +68,21 @@ test('home statically renders six colored sections with complete project links',
     'https://cloudflare.thanejoss.com',
     'https://uptime.thanejoss.com',
     'https://portainer.thanejoss.com',
+    'https://cast.thanejoss.com',
     'https://epub.thanejoss.com',
     'https://card.thanejoss.com',
     'https://file.thanejoss.com'
   ])
-  expect(new Set(externalTargets.map(({ href }) => href)).size).toBe(19)
+  expect(new Set(externalTargets.map(({ href }) => href)).size).toBe(20)
   expect(externalTargets.every(({ rel, target }) => (
     rel === 'noopener noreferrer' && target === '_blank'
   ))).toBe(true)
+
+  const castCard = page.locator('[data-catalog-id="cast"]')
+  await expect(castCard.getByRole('heading', { name: '映渡 · 网页投屏' })).toBeVisible()
+  await expect(castCard.getByRole('link', { name: '查看映渡 · 网页投屏源码' })).toHaveAttribute(
+    'href', 'https://github.com/ThaneJoss/cast'
+  )
 
   const releasedCard = page.locator('[data-catalog-availability="released"]')
   await expect(releasedCard).toHaveCount(1)
@@ -86,7 +93,7 @@ test('home statically renders six colored sections with complete project links',
   await expect(releasedCard.getByText('访问网站', { exact: true })).toHaveCount(0)
   await expect(page.locator('[data-catalog-availability="beta"]')).toContainText('测速与 DNS 写入暂不可用')
   const sourceLinks = page.locator('[data-catalog-source]')
-  await expect(sourceLinks).toHaveCount(10)
+  await expect(sourceLinks).toHaveCount(11)
   expect(await sourceLinks.evaluateAll((anchors) => anchors.every((anchor) => (
     anchor.getAttribute('href')?.startsWith('https://github.com/ThaneJoss/') &&
     anchor.getAttribute('rel') === 'noopener noreferrer' && anchor.getAttribute('target') === '_blank'

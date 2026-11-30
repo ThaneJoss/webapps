@@ -14,7 +14,7 @@ const expectedGroups = [
   { id: 'development', title: '开发与远程', apps: ['t3-code', 'codex-workbench', 'webssh', 'remote-desktop'] },
   { id: 'network', title: '网络工具', apps: ['cloudflare-speed-test', 'bgp', 'fast'] },
   { id: 'operations', title: '运维管理', apps: ['cloudflare-usage-guard', 'service-status', 'portainer'] },
-  { id: 'everyday', title: '日常与收藏', apps: ['leafread', 'card-gallery', 'file-transfer'] }
+  { id: 'everyday', title: '日常与收藏', apps: ['cast', 'leafread', 'card-gallery', 'file-transfer'] }
 ] as const
 
 const mountHomeView = () => {
@@ -40,7 +40,7 @@ afterEach(() => {
 })
 
 describe('HomeView', () => {
-  it('presents all 19 projects once in six named sections, newest first within each section', () => {
+  it('presents all 20 projects once in six named sections, newest first within each section', () => {
     wrapper = mountHomeView()
 
     expect(wrapper.text()).toContain('我的网页 APP')
@@ -61,12 +61,12 @@ describe('HomeView', () => {
     }
 
     const ids = wrapper.findAll('[data-catalog-id]').map((app) => app.attributes('data-catalog-id'))
-    expect(ids).toHaveLength(19)
-    expect(new Set(ids).size).toBe(19)
+    expect(ids).toHaveLength(20)
+    expect(new Set(ids).size).toBe(20)
     expect(new Set(ids)).toEqual(new Set(catalog.catalogApps.map((app) => app.id)))
-    expect(wrapper.findAll('.home-app-card h4')).toHaveLength(19)
+    expect(wrapper.findAll('.home-app-card h4')).toHaveLength(20)
     expect(wrapper.findAll('.home-catalog-summary dd').map((item) => item.text())).toEqual([
-      '19', '6', 'CCFA · Zotero 出版物简称'
+      '20', '6', '映渡 · 网页投屏'
     ])
   })
 
@@ -74,11 +74,11 @@ describe('HomeView', () => {
     wrapper = mountHomeView()
 
     expect(wrapper.text()).not.toContain('Home Assistant')
-    expect(wrapper.findAll('[data-catalog-availability="live"]')).toHaveLength(17)
+    expect(wrapper.findAll('[data-catalog-availability="live"]')).toHaveLength(18)
     expect(wrapper.findAll('[data-catalog-route]')).toHaveLength(0)
 
     const externalLinks = wrapper.findAll('[data-catalog-link]')
-    expect(externalLinks).toHaveLength(19)
+    expect(externalLinks).toHaveLength(20)
     for (const link of externalLinks) {
       expect(link.attributes('href')).toMatch(/^https:\/\//)
       expect(link.attributes('target')).toBe('_blank')
@@ -94,7 +94,7 @@ describe('HomeView', () => {
     expect(betaCard.text()).toContain('测速与 DNS 写入暂不可用')
 
     const sourceLinks = wrapper.findAll('[data-catalog-source]')
-    expect(sourceLinks).toHaveLength(10)
+    expect(sourceLinks).toHaveLength(11)
     for (const link of sourceLinks) {
       expect(link.attributes('href')).toMatch(/^https:\/\/github\.com\/ThaneJoss\//)
       expect(link.attributes('target')).toBe('_blank')
@@ -141,7 +141,7 @@ describe('HomeView', () => {
     wrapper = mountHomeView()
 
     expect(wrapper.findAll('.home-catalog-summary dd')[2]?.text()).toBe(next.title)
-    expect(wrapper.findAll('[data-catalog-id]')).toHaveLength(19)
+    expect(wrapper.findAll('[data-catalog-id]')).toHaveLength(20)
     expect(wrapper.find('[data-catalog-id="next-app"]').exists()).toBe(false)
   })
 

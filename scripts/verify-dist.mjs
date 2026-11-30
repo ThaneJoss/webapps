@@ -55,6 +55,7 @@ assert(!sitemap.toLowerCase().includes('404'), 'sitemap 不得包含 404。')
 assert(robots.includes('Sitemap: https://thanejoss.com/sitemap.xml'), 'robots.txt 缺少 sitemap 地址。')
 
 const expectedExternalAppUrls = [
+  'https://cast.thanejoss.com',
   'https://github.com/ThaneJoss/ccfa',
   'https://title2doi.thanejoss.com',
   'https://cf-speed-test.thanejoss.com',
