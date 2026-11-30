@@ -14,7 +14,7 @@ export const catalogApps: readonly CatalogApp[] = [
       kind: 'external',
       href: 'https://cast.thanejoss.com'
     },
-    description: '用 Windows Chrome 分享屏幕、窗口或标签页，接收方输入 8 位口令即可全屏观看。'
+    description: '用 Windows Chrome 分享屏幕、窗口或标签页，接收方选择通道、输入口令即可全屏观看。'
   },
   {
     id: 'ccfa',

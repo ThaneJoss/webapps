@@ -19,7 +19,7 @@
 
 `src/features/catalog/apps.ts` 维护分类及目录数据，`addedAt` 记录首次加入目录的真实时间（带时区 ISO 8601），历史时间根据 Git 提交回填。新增项目只需选择用途分类并填写时间；描述和地址更新不改变新增时间，也无需手工维护编号。历史依据见 [架构说明](docs/ARCHITECTURE.md#目录新增时间依据)。
 
-映渡支持在浏览器中跨网投屏。用 Windows Chrome 分享屏幕、窗口或标签页，接收方输入 8 位口令即可全屏观看。 [访问映渡](https://cast.thanejoss.com) · [查看源码](https://github.com/ThaneJoss/cast)
+映渡支持在浏览器中跨网投屏。用 Windows Chrome 分享屏幕、窗口或标签页，接收方选择通道、输入口令即可全屏观看。 [访问映渡](https://cast.thanejoss.com) · [查看源码](https://github.com/ThaneJoss/cast)
 
 CCFA 是 Zotero 桌面插件，按 CCF 2026 年第七版目录在文献列表显示 A 类期刊与会议简称，离线识别且不修改条目。已发布 [v1.0.1](https://github.com/ThaneJoss/ccfa/releases/tag/v1.0.1)，主按钮为「查看项目」，从项目说明获取安装包；没有独立网站入口。源码：https://github.com/ThaneJoss/ccfa。
 
